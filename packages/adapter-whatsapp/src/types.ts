@@ -244,7 +244,8 @@ export interface WhatsAppInboundMessage {
   };
   /** Reaction to a message */
   reaction?: {
-    emoji: string;
+    /** Emoji added to the message. Meta omits this field when the reaction is removed. */
+    emoji?: string;
     message_id: string;
   };
   /** Sticker message content */

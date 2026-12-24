@@ -152,6 +152,8 @@ The route handles two kinds of request from Meta:
 - GET verification handshake: Meta sends a `hub.verify_token` challenge that must match `WHATSAPP_VERIFY_TOKEN`.
 - POST event delivery: incoming messages, reactions, interactive responses, and [status updates](#status-updates), signed with `X-Hub-Signature-256` and verified against `WHATSAPP_APP_SECRET`.
 
+Reaction events reach `onReaction`. When a user removes a reaction, Meta omits the `emoji` field and the handler receives `added: false` with `rawEmoji: ""`.
+
 ## Message formatting
 
 Pass `{ markdown: text }` to convert standard Markdown to WhatsApp formatting:
